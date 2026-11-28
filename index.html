@@ -1,0 +1,51 @@
+
+<div id="authPanel" class="auth-panel">
+  <h2>JUWAN CHAT</h2>
+  <p>Masuk atau buat akun untuk mulai chat.</p>
+
+  <input
+    type="email"
+    id="email"
+    placeholder="Email"
+    autocomplete="email"
+  >
+
+  <input
+    type="password"
+    id="password"
+    placeholder="Password"
+    autocomplete="current-password"
+  >
+
+  <button type="button" id="loginBtn">
+    Login
+  </button>
+
+  <button type="button" id="registerBtn">
+    Daftar Akun
+  </button>
+</div>
+
+<div id="chatPanel" hidden class="chat-container">
+  <div class="chat-header">
+    <h2>Chat Global</h2>
+    <button id="logoutBtn" type="button">
+      Logout
+    </button>
+  </div>
+
+  <div id="messages" class="messages"></div>
+
+  <form id="chatForm" class="input-area">
+    <input
+      type="text"
+      id="messageInput"
+      placeholder="Tulis pesan..."
+      autocomplete="off"
+    >
+
+    <button type="submit">
+      ➤
+    </button>
+  </form>
+</div>
