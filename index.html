@@ -1,51 +1,160 @@
 
-<div id="authPanel" class="auth-panel">
-  <h2>JUWAN CHAT</h2>
-  <p>Masuk atau buat akun untuk mulai chat.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Welcome</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
 
-  <input
-    type="email"
-    id="email"
-    placeholder="Email"
-    autocomplete="email"
-  >
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b, #111827);
+      color: white;
+    }
 
-  <input
-    type="password"
-    id="password"
-    placeholder="Password"
-    autocomplete="current-password"
-  >
+    .login-box {
+      width: 90%;
+      max-width: 400px;
+      padding: 40px 30px;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
 
-  <button type="button" id="loginBtn">
-    Login
-  </button>
+    .logo {
+      font-size: 55px;
+      margin-bottom: 15px;
+    }
 
-  <button type="button" id="registerBtn">
-    Daftar Akun
-  </button>
-</div>
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
 
-<div id="chatPanel" hidden class="chat-container">
-  <div class="chat-header">
-    <h2>Chat Global</h2>
-    <button id="logoutBtn" type="button">
+    p {
+      color: #a5b4fc;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .guest {
+      background: #6366f1;
+      color: white;
+    }
+
+    .google {
+      background: white;
+      color: #333;
+    }
+
+    .facebook {
+      background: #1877f2;
+      color: white;
+    }
+
+    .icon {
+      font-size: 20px;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    #welcome {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box" id="login">
+    <div class="logo">👑</div>
+    <h1>Welcome</h1>
+    <p>Choose how you want to continue</p>
+
+    <button class="btn guest" onclick="guestLogin()">
+      <span class="icon">👤</span> Continue as Guest
+    </button>
+
+    <button class="btn google" onclick="googleLogin()">
+      <span class="icon">🌐</span> Continue with Google
+    </button>
+
+    <button class="btn facebook" onclick="facebookLogin()">
+      <span class="icon">f</span> Continue with Facebook
+    </button>
+
+    <div class="footer">
+      By continuing, you agree to our Terms & Privacy Policy.
+    </div>
+  </div>
+
+  <div class="login-box" id="welcome">
+    <div class="logo">✨</div>
+    <h1 id="welcomeText">Welcome!</h1>
+    <p>You have entered successfully.</p>
+    <button class="btn guest" onclick="logout()">
       Logout
     </button>
   </div>
 
-  <div id="messages" class="messages"></div>
+  <script>
+    function guestLogin() {
+      document.getElementById("login").style.display = "none";
+      document.getElementById("welcome").style.display = "block";
+      document.getElementById("welcomeText").innerText =
+        "Welcome, Guest!";
+    }
 
-  <form id="chatForm" class="input-area">
-    <input
-      type="text"
-      id="messageInput"
-      placeholder="Tulis pesan..."
-      autocomplete="off"
-    >
+    function googleLogin() {
+      alert("Google Login requires Google OAuth setup.");
+    }
 
-    <button type="submit">
-      ➤
-    </button>
-  </form>
-</div>
+    function facebookLogin() {
+      alert("Facebook Login requires Facebook OAuth setup.");
+    }
+
+    function logout() {
+      document.getElementById("welcome").style.display = "none";
+      document.getElementById("login").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
